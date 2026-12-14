@@ -64,10 +64,14 @@ Scroll-Längen (Desktop): Intro + Hero 250svh, Problem 180svh, Netzwerk 250svh, 
 Ton und Logo-Aufbau starten immer gemeinsam:
 
 - Erlaubt der Browser Ton beim Aufruf (manche Desktop-Browser), laufen Animation und Ton sofort los.
-- Safari auf dem iPhone und viele andere Browser blockieren Ton ohne Nutzeraktion. Dann bleibt das Intro schwarz mit dem dezenten Hinweis „Tippen für das Intro mit Ton“. Das erste Tippen startet Animation und Ton zusammen.
+- Safari auf dem iPhone und viele andere Browser blockieren Ton ohne Nutzeraktion. Dann erscheint ein Startbildschirm als Marken-Moment: das pulsierende K, der Slogan und „Einmal tippen – mit Ton erleben“ mit animiertem Klang-Symbol. Das erste Tippen startet Animation und Ton zusammen.
 - Wer stattdessen scrollt, baut das Logo per Scroll auf, ohne Ton.
 
 Die Tonspur ist leise und weich abgemischt, mit Ein- und Ausblendung. CSS und JS sind mit `?v=` versioniert, damit Browser nach Updates keine alten Dateien aus dem Cache nehmen.
+
+## Vorschau beim Teilen
+
+`assets/images/og-image.jpg` (1200 × 630) plus Open-Graph- und Twitter-Tags im `<head>`. Beim Teilen auf WhatsApp, Instagram, LinkedIn usw. erscheint damit eine Vorschau mit Logo, Slogan und Berater. Die Tags zeigen auf `https://mt0726haw.github.io/Kinoviq_homepage/`. Bei einer eigenen Domain dort anpassen (og:url, og:image, canonical). Favicon und Home-Bildschirm-Icon: `favicon.png`, `apple-touch-icon.png`.
 
 ## Konfiguration und offene Integrationspunkte
 

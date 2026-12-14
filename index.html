@@ -7,13 +7,27 @@
 <meta name="claude:search" content="Unternehmenswebsite von KINOVIQ, einem Anbieter von KI-Agentensystemen für Handwerksbetriebe. Beim Scrollen erzählt die Seite eine Geschichte vom Logo über das Büroproblem und ein animiertes Agentennetzwerk bis zu einer interaktiven Software-Demo eines Heizungsauftrags. Dunkle, cineastische Gestaltung in Schwarz und Limegrün, die nach unten hell wird, mit Leistungen, Beratung und Kontaktformular.">
 <meta name="description" content="KINOVIQ entwickelt KI-Agentensysteme, die Handwerksbetrieben wiederkehrende Büroarbeit abnehmen: von der Kundenanfrage über Angebot und Termin bis zur Rechnung. Die KI bereitet vor, ihr entscheidet.">
 <meta name="theme-color" content="#080B0D">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KINOVIQ">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://mt0726haw.github.io/Kinoviq_homepage/">
+<meta property="og:title" content="KINOVIQ – Weniger Bürokratie. Mehr Zeit fürs Handwerk.">
+<meta property="og:description" content="KI-Agenten übernehmen wiederkehrende Büroaufgaben – von der ersten Kundenanfrage bis zur Rechnung. Die KI bereitet vor, ihr entscheidet.">
+<meta property="og:image" content="https://mt0726haw.github.io/Kinoviq_homepage/assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KINOVIQ-Logo mit Slogan neben dem KINOVIQ-Berater vor einer Baustelle">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mt0726haw.github.io/Kinoviq_homepage/">
 <link rel="preload" href="assets/fonts/unbounded-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="f/002.webp" as="image">
-<link rel="stylesheet" href="css/base.css?v=7">
-<link rel="stylesheet" href="css/layout.css?v=7">
-<link rel="stylesheet" href="css/animations.css?v=7">
-<link rel="stylesheet" href="css/responsive.css?v=7">
+<link rel="stylesheet" href="css/base.css?v=8">
+<link rel="stylesheet" href="css/layout.css?v=8">
+<link rel="stylesheet" href="css/animations.css?v=8">
+<link rel="stylesheet" href="css/responsive.css?v=8">
 <script>
   /* Modus vor dem ersten Rendern setzen, damit nichts springt */
   (function(){var d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,w=innerWidth;d.classList.add('js');if(!rm){d.classList.add('m-intro');if(w>=900)d.classList.add('m-full')}else d.classList.add('rm')})();
@@ -78,8 +92,12 @@
     <div class="hero-shade"></div>
     <canvas id="logoCanvas" width="1280" height="480" role="img" aria-label="Animiertes KINOVIQ-Logo: KI verstehen. Prozesse transformieren. Zukunft gestalten."></canvas>
     <div class="cue" aria-hidden="true"><span></span>Scrollen</div>
-    <p class="tap-hint" id="tapHint" aria-hidden="true"></p>
-    <audio id="introAudio" src="assets/audio/intro.mp3?v=7" preload="auto"></audio>
+    <div class="gate" id="introGate" aria-hidden="true">
+      <img class="gate-k" src="assets/images/k-mark.png" alt="" width="320" height="279">
+      <p class="gate-slogan"><span>KI verstehen. Prozesse transformieren.</span> Zukunft gestalten.</p>
+      <p class="gate-tap"><span class="bars"><i></i><i></i><i></i><i></i></span><span id="gateText">Einmal tippen – mit Ton erleben</span></p>
+    </div>
+    <audio id="introAudio" src="assets/audio/intro.mp3?v=8" preload="auto"></audio>
     <div class="wrap hero-copy" id="heroCopy">
       <div class="inner">
         <h1><span>Weniger Bürokratie.</span><span>Mehr Zeit fürs <em class="lime" style="font-style:normal">Handwerk</em>.</span></h1>
@@ -339,10 +357,10 @@
   </div>
 </footer>
 
-<script src="js/scroll-engine.js?v=7"></script>
-<script src="js/logo-animation.js?v=7"></script>
-<script src="js/agent-network.js?v=7"></script>
-<script src="js/workflow-demo.js?v=7"></script>
-<script src="js/main.js?v=7"></script>
+<script src="js/scroll-engine.js?v=8"></script>
+<script src="js/logo-animation.js?v=8"></script>
+<script src="js/agent-network.js?v=8"></script>
+<script src="js/workflow-demo.js?v=8"></script>
+<script src="js/main.js?v=8"></script>
 </body>
 </html>

@@ -116,9 +116,10 @@
         ein dezenter Hinweis erscheint, und die erste Berührung startet Animation + Ton.
      3. Wer stattdessen scrollt, baut das Logo per Scroll auf, ohne Ton. */
   var audio = document.getElementById('introAudio');
-  var hint = document.getElementById('tapHint');
+  var hint = document.getElementById('introGate');
   var started = false, lastA = 0;
-  if (hint) hint.textContent = matchMedia('(hover: none)').matches ? 'Tippen für das Intro mit Ton' : 'Klicken für das Intro mit Ton';
+  var gateText = document.getElementById('gateText');
+  if (gateText && !matchMedia('(hover: none)').matches) gateText.textContent = 'Einmal klicken – mit Ton erleben';
   function showHint() { if (hint && !played) hint.classList.add('show'); }
   function hideHint() { if (hint) hint.classList.remove('show'); }
   function startFromGesture() {
