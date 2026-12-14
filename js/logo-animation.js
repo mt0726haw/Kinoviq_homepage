@@ -44,9 +44,10 @@
   function loadRest() { if (restLoaded) return; restLoaded = true; for (var j = AUTO_END + 1; j < N; j++) load(j); }
   if ('requestIdleCallback' in window) requestIdleCallback(loadRest, { timeout: 1200 }); else setTimeout(loadRest, 600);
 
-  /* einmaliger Aufbau beim Öffnen, nur wenn die Seite oben steht */
-  if (window.scrollY < 8) {
-    auto.on = true; auto.start = performance.now(); want = 0;
+  /* Logo-Aufbau in Originalgeschwindigkeit; Start erfolgt gemeinsam mit dem Ton (siehe unten) */
+  var played = false;
+  function runAuto() {
+    played = true; auto.on = true; auto.start = performance.now(); want = 0; shown = -1;
     (function tick(now) {
       if (!auto.on) return;
       var t = Math.min(1, (now - auto.start) / auto.dur);
@@ -54,7 +55,8 @@
       draw(want);
       if (t < 1) requestAnimationFrame(tick); else auto.on = false;
     })(auto.start);
-  } else { want = AUTO_END; draw(want); }
+  }
+  if (window.scrollY < 8) { want = 0; draw(0); } else { played = true; want = AUTO_END; draw(want); }
 
   var navLogo = document.getElementById('navLogo');
   var heroCopy = document.getElementById('heroCopy');
@@ -80,7 +82,10 @@
 
     if (a > 0.02 && auto.on) auto.on = false;          // Scrollen übernimmt
     if (!auto.on) {
-      want = Math.round(AUTO_END + seg(a, 0.10, 0.65) * (N - 1 - AUTO_END));
+      want = played
+        ? Math.round(AUTO_END + seg(a, 0.10, 0.65) * (N - 1 - AUTO_END))
+        : Math.round(seg(a, 0.02, 0.65) * (N - 1));
+      if (a > 0.02) hideHint();
       if (a > 0.1) loadRest();
       draw(want);
     }
@@ -105,37 +110,42 @@
   });
 
   /* ── Intro-Ton ──────────────────────────────────────────────
-     Browser starten Ton erst nach einer echten Nutzeraktion (Tippen, Klicken, Taste).
-     Reines Scrollen zählt nicht. Darum startet der Ton automatisch bei der ersten
-     Berührung bzw. dem ersten Klick, solange das Intro noch sichtbar ist, und zwar
-     an der Stelle, an der die Logo-Animation gerade steht (12 fps = Videotakt). */
+     Ton und Logo-Aufbau starten immer gemeinsam.
+     1. Erlaubt der Browser Ton beim Aufruf (manche Desktop-Browser), starten beide sofort.
+     2. Sonst (Safari/iPhone blockiert Ton ohne Nutzeraktion) bleibt das Intro schwarz,
+        ein dezenter Hinweis erscheint, und die erste Berührung startet Animation + Ton.
+     3. Wer stattdessen scrollt, baut das Logo per Scroll auf, ohne Ton. */
   var audio = document.getElementById('introAudio');
+  var hint = document.getElementById('tapHint');
   var started = false, lastA = 0;
-  function startSound() {
+  if (hint) hint.textContent = matchMedia('(hover: none)').matches ? 'Tippen für das Intro mit Ton' : 'Klicken für das Intro mit Ton';
+  function showHint() { if (hint && !played) hint.classList.add('show'); }
+  function hideHint() { if (hint) hint.classList.remove('show'); }
+  function startFromGesture() {
     if (started || !audio) return;
-    started = true;
-    off();
-    if (lastA > 0.65) return;                       // Intro schon vorbei: kein Ton mehr
-    audio.preload = 'auto';
+    started = true; off(); hideHint();
+    if (lastA > 0.65) return;                          // Intro schon vorbei: still bleiben
     audio.volume = 0.6;
-    try { audio.currentTime = Math.min(9, Math.max(0, (shown < 0 ? 0 : shown) / 12)); } catch (e) {}
+    var fromStart = !played && lastA < 0.02;
+    try { audio.currentTime = fromStart ? 0 : Math.min(9, Math.max(0, (shown < 0 ? 0 : shown) / 12)); } catch (e) {}
     var pr = audio.play();
+    if (fromStart) runAuto();
     if (pr && pr.catch) pr.catch(function () { started = false; on(); });
   }
   var EV = ['pointerdown', 'touchend', 'keydown', 'click'];
-  function on() { EV.forEach(function (e) { window.addEventListener(e, startSound, { passive: true, capture: true }); }); }
-  function off() { EV.forEach(function (e) { window.removeEventListener(e, startSound, { capture: true }); }); }
-  if (audio) {
+  function on() { EV.forEach(function (e) { window.addEventListener(e, startFromGesture, { passive: true, capture: true }); }); }
+  function off() { EV.forEach(function (e) { window.removeEventListener(e, startFromGesture, { capture: true }); }); }
+
+  if (!audio) { if (!played) runAuto(); }
+  else if (!played) {
     on();
-    /* Sofort beim Aufruf versuchen. Desktop-Browser erlauben das teils (z. B. bei wiederholten Besuchen),
-       Safari auf dem iPhone blockiert es. Dann greift die erste Berührung. */
-    if (window.scrollY < 8) {
-      audio.preload = 'auto';
-      audio.volume = 0.6;
-      var first = audio.play();
-      if (first && first.then) first.then(function () { started = true; off(); }).catch(function () {});
-    }
-  }
+    audio.preload = 'auto'; audio.volume = 0.6;
+    var first = audio.play();
+    if (first && first.then) {
+      first.then(function () { started = true; off(); runAuto(); })
+           .catch(function () { audio.pause(); showHint(); });
+    } else { runAuto(); }
+  } else on();
   KV.onScroll(function () { var P = KV.progressOf(section); if (P >= 0) lastA = Math.min(1, P / LOGO_SHARE); });
 
   KV.intro = { measure: function () { geo = null; } };

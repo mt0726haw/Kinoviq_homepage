@@ -60,7 +60,13 @@ Scroll-Längen (Desktop): Intro + Hero 250svh, Problem 180svh, Netzwerk 250svh, 
 
 ## Intro-Sound
 
-Browser, vor allem Safari auf dem iPhone, spielen Ton nur nach einer echten Nutzeraktion ab, also Tippen, Klicken oder einer Taste. Reines Scrollen reicht nicht. Der Ton wird beim Aufruf sofort gestartet, wo der Browser das erlaubt (manche Desktop-Browser). Sonst startet er bei der ersten Berührung oder dem ersten Klick, solange das Intro noch zu sehen ist. Die Tonspur ist leise und weich abgemischt, mit Ein- und Ausblendung. Er beginnt an der Stelle, an der die Logo-Animation gerade steht. Nach dem Intro bleibt die Seite still. CSS und JS sind mit `?v=` versioniert, damit Browser nach Updates keine alten Dateien aus dem Cache nehmen.
+Ton und Logo-Aufbau starten immer gemeinsam:
+
+- Erlaubt der Browser Ton beim Aufruf (manche Desktop-Browser), laufen Animation und Ton sofort los.
+- Safari auf dem iPhone und viele andere Browser blockieren Ton ohne Nutzeraktion. Dann bleibt das Intro schwarz mit dem dezenten Hinweis „Tippen für das Intro mit Ton“. Das erste Tippen startet Animation und Ton zusammen.
+- Wer stattdessen scrollt, baut das Logo per Scroll auf, ohne Ton.
+
+Die Tonspur ist leise und weich abgemischt, mit Ein- und Ausblendung. CSS und JS sind mit `?v=` versioniert, damit Browser nach Updates keine alten Dateien aus dem Cache nehmen.
 
 ## Konfiguration und offene Integrationspunkte
 
