@@ -45,8 +45,8 @@ html:not(.js) .app-step,html:not(.js) .net-list{display:none}
 
   /* Hero: Person nicht beschneiden, eigener Bildausschnitt, Text unter dem Bild */
   .intro-stage{align-items:end}
-  .hero-media{inset:0 0 auto 0;height:58svh}
-  .hero-media img{object-position:50% 20%}
+  .hero-media{inset:var(--nav-h) 0 auto 0;height:58svh}
+  .hero-media img{object-position:50% 0%}
   .hero-media::after{content:"";position:absolute;inset:-1px 0;background:linear-gradient(180deg,rgba(8,11,13,0) 40%,rgba(8,11,13,.92) 72%,var(--c-dark) 82%)}
   .hero-shade{display:none}
   .hero-copy{padding-top:0;padding-bottom:max(28px,env(safe-area-inset-bottom))}
