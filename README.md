@@ -80,7 +80,7 @@ Die Tonspur ist leise und weich abgemischt, mit Ein- und Ausblendung. CSS und JS
 | Formular-Backend | `js/main.js` → `KINOVIQ_CONFIG.formEndpoint` | leer. Das Formular zeigt dann ehrlich „nicht verbunden“ und sendet nichts. Mit gesetzter URL wird JSON per POST gesendet. Erfolg wird nur bei HTTP 2xx angezeigt. |
 | Kontakt-E-Mail im Hinweis | `KINOVIQ_CONFIG.contactEmail` | leer |
 | Impressum, Datenschutz, E-Mail, Telefon | Footer in `index.html`, markiert mit „Platzhalter“ | vor Veröffentlichung ergänzen |
-| Beraterfoto | `assets/images/consultant*.webp` | KI-generiertes Illustrationsmotiv, auf der Seite gekennzeichnet. Zum Austausch die drei Dateien gleichen Namens ersetzen (Hochformat 4:5) und `#consultCaption` entfernen. |
+| Beraterfoto | `assets/images/consultant*.webp` | Porträtfoto im Hochformat 4:5 (1122 × 1402) mit Varianten in 1024 und 640 px Breite. Zum Austausch die drei Dateien gleichen Namens ersetzen. |
 | Bildnachweis | Footer | „KI-generierte Illustrationen“. Bei echten Fotos anpassen. |
 
 Feldnamen des Formulars: `name, company, email, phone, industry, interest, message, consent`.
