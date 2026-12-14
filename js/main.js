@@ -66,7 +66,7 @@ window.KINOVIQ_CONFIG = window.KINOVIQ_CONFIG || {
     var light = !!(current && current.classList.contains('on-light'));
     if (current === resultSec && full) light = KV.progressOf(resultSec) > 0.3;
     nav.classList.toggle('light', light);
-    nav.classList.toggle('solid', !light && y > window.innerHeight * 0.5);
+    nav.classList.toggle('solid', !light && y > 24);
     var id = current ? current.id : '';
     links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'); });
     var max = document.documentElement.scrollHeight - window.innerHeight;

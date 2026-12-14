@@ -15,12 +15,15 @@
 .m-intro .cue span{animation:cueMove 1.8s ease-in-out infinite}
 .m-intro .hero-media{opacity:var(--hi,0)}
 .m-intro .hero-media img{transform:translate3d(0,calc(var(--b,0) * -2.2%),0) scale(calc(1 + .06 * var(--b,0)));transform-origin:72% 45%;will-change:transform}
-.m-intro .hero-copy{opacity:calc(1 - var(--tx,0));transform:translate3d(0,calc(var(--tx,0) * -48px),0)}
-.m-intro .hero-copy h1 span:nth-child(1){opacity:var(--t1,0);transform:translate3d(0,calc((1 - var(--t1,0)) * 30px),0)}
-.m-intro .hero-copy h1 span:nth-child(2){opacity:var(--t2,0);transform:translate3d(0,calc((1 - var(--t2,0)) * 30px),0)}
-.m-intro .hero-desc{opacity:var(--t3,0);transform:translate3d(0,calc((1 - var(--t3,0)) * 18px),0)}
-.m-intro .hero-acts{opacity:var(--t4,0);transform:translate3d(0,calc((1 - var(--t4,0)) * 14px),0)}
-.m-intro .hero-copy:not(.live){pointer-events:none}
+/* Hero-Texte: werden ausgelöst (zeitbasiert), nicht gescrubbt. So bleibt nie eine halb
+   eingeblendete Headline stehen, wenn man mitten im Scrollen anhält. Kein Ausblenden beim
+   Verlassen: der Hero scrollt als Ganzes weg, es entsteht keine schwarze Lücke. */
+.m-intro .hero-copy h1 span,.m-intro .hero-desc,.m-intro .hero-acts{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.m-intro .hero-copy.in h1 span,.m-intro .hero-copy.in .hero-desc,.m-intro .hero-copy.in .hero-acts{opacity:1;transform:none}
+.m-intro .hero-copy.in h1 span:nth-child(2){transition-delay:.14s}
+.m-intro .hero-copy.in .hero-desc{transition-delay:.3s}
+.m-intro .hero-copy.in .hero-acts{transition-delay:.42s}
+.m-intro .hero-copy:not(.in){pointer-events:none}
 .m-intro .ch-intro .sweep{display:block}
 
 /* ── Problem ──────────────────────────────────────── */

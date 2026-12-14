@@ -94,19 +94,17 @@
     st.setProperty('--cs', (1 + (geo.s - 1) * m).toFixed(4));
     st.setProperty('--cx', (geo.tx * m).toFixed(1) + 'px');
     st.setProperty('--cy', (geo.ty * m).toFixed(1) + 'px');
-    st.setProperty('--cv', (1 - seg(a, 0.8, 0.9)).toFixed(3));
+    st.setProperty('--cv', (1 - ease(seg(a, 0.74, 0.9))).toFixed(3));
     st.setProperty('--cue', (1 - seg(a, 0.03, 0.12)).toFixed(3));
     root.style.setProperty('--navlogo', seg(a, 0.8, 0.9).toFixed(3));
-    st.setProperty('--hi', ease(seg(a, 0.85, 1)).toFixed(3));
+    var hi = ease(seg(a, 0.7, 0.95));
+    st.setProperty('--hi', hi.toFixed(3));
 
     st.setProperty('--b', b.toFixed(4));
-    var t1 = ease(seg(b, 0.02, 0.2)), t2 = ease(seg(b, 0.1, 0.28)), t3 = ease(seg(b, 0.2, 0.36)), t4 = ease(seg(b, 0.28, 0.44));
-    var tx = ease(seg(b, 0.84, 1));
-    st.setProperty('--t1', t1.toFixed(3)); st.setProperty('--t2', t2.toFixed(3));
-    st.setProperty('--t3', t3.toFixed(3)); st.setProperty('--t4', t4.toFixed(3));
-    st.setProperty('--tx', tx.toFixed(3));
     st.setProperty('--sw', (0.22 - 1.24 * seg(b, 0.72, 1)).toFixed(4));
-    heroCopy.classList.toggle('live', t4 > 0.6 && tx < 0.5);
+    /* Texte auslösen, sobald das Hero-Bild steht; Hysterese verhindert Flackern */
+    if (hi > 0.75) heroCopy.classList.add('in');
+    else if (hi < 0.35) heroCopy.classList.remove('in');
   });
 
   /* ── Intro-Ton ──────────────────────────────────────────────

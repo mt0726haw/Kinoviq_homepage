@@ -45,19 +45,22 @@ html:not(.js) .app-step,html:not(.js) .net-list{display:none}
   .intro-stage{align-items:end}
   .hero-media{inset:0 0 auto 0;height:58svh}
   .hero-media img{object-position:50% 20%}
-  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,13,0) 55%,var(--c-dark) 98%)}
+  .hero-media::after{content:"";position:absolute;inset:-1px 0;background:linear-gradient(180deg,rgba(8,11,13,0) 40%,rgba(8,11,13,.92) 72%,var(--c-dark) 82%)}
   .hero-shade{display:none}
   .hero-copy{padding-top:0;padding-bottom:max(28px,env(safe-area-inset-bottom))}
   .hero-copy h1{font-size:clamp(32px,9vw,46px);margin-bottom:14px}
   .hero-desc{font-size:16px;margin-bottom:22px}
   .hero-acts .btn{flex:1 1 220px}
-  .m-intro .ch-intro{height:190svh}
+  .m-intro .ch-intro{height:180svh}
+  .m-intro .ch-intro .sweep{display:none}
+  .m-intro .hero-media img{transform:scale(calc(1 + .03 * var(--b,0)));transform-origin:50% 30%}
   #logoCanvas{width:min(94vw,560px)}
 
   /* Problem: eigener Bildausschnitt, Titel unter dem Bild */
   .prob-img{aspect-ratio:auto;max-height:none;overflow:visible}
   .prob-img::before{content:"";display:block;aspect-ratio:780/494}
   .prob-img picture,.prob-img::after{inset:0 0 auto 0;height:auto;aspect-ratio:780/494}
+  .prob-img::after{background:linear-gradient(180deg,var(--c-dark) 0%,rgba(8,11,13,0) 14%,rgba(8,11,13,0) 55%,var(--c-dark) 97%)}
   .prob-title{position:relative;top:auto;transform:none;padding-top:4px}
   .prob-title h2{max-width:none}
   .prob-content{padding-block:12px 72px}

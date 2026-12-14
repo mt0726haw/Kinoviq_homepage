@@ -12,7 +12,7 @@
 /* ── 1+2 · Intro & Hero ─────────────────────────────── */
 .ch-intro{background:var(--c-dark)}
 .intro-stage{min-height:100svh;display:grid;align-items:center;background:var(--c-dark)}
-.hero-media{position:absolute;inset:0;z-index:1}
+.hero-media{position:absolute;inset:0;z-index:1;overflow:hidden}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% 40%}
 .hero-shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(8,11,13,.92) 0%,rgba(8,11,13,.7) 34%,rgba(8,11,13,0) 58%)}
 #logoCanvas{display:none;position:absolute;left:50%;top:50%;z-index:4;width:min(92vw,1120px,calc(100svh * 1.9));aspect-ratio:8/3;height:auto;mix-blend-mode:screen;transform-origin:50% 50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
