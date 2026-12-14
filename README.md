@@ -57,7 +57,7 @@ f/002.webp … f/127.webp   126 Frames der Logoanimation
   - `rm`: `prefers-reduced-motion`, vollständig statische Seite
 - Auf Smartphones laufen nur Intro und Hero als Sequenz. Alle anderen Kapitel scrollen normal und blenden sanft ein. Die Demo wird dort mit Buttons bedient.
 
-Scroll-Längen (Desktop): Intro + Hero 250svh, Problem 180svh, Netzwerk 250svh, Demo 450svh, Ergebnis 130svh, Rest natürliche Höhe.
+Scroll-Längen (Desktop): Intro + Hero 250svh, Problem 180svh, Netzwerk 340svh (inkl. Finale „Feierabend“: Freigabe vom Sofa, Umsatz, Kalender), Demo 450svh, Ergebnis 130svh, Rest natürliche Höhe.
 
 ## Intro-Sound
 

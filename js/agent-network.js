@@ -92,16 +92,48 @@
   }
   select(0);
 
-  if (!document.documentElement.classList.contains('m-full')) return;   // statisch: Bild + Beschriftungen
+  /* ── Finale: Freigabe vom Sofa, Umsatz, Kalender ─────────────── */
+  var finale = document.getElementById('netFinale');
+  var revEl = document.getElementById('finRevenue');
+  var REV = 48260, revRaf = 0;
+  var fmt = function (n) { return Math.round(n).toLocaleString('de-DE'); };
+  function setLive(on) {
+    if (!finale || finale.classList.contains('live') === on) return;
+    finale.classList.toggle('live', on);
+    cancelAnimationFrame(revRaf);
+    if (!on) { revEl.textContent = fmt(0); return; }
+    var t0 = performance.now();
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - t, 3);
+      revEl.textContent = fmt(REV * e);
+      if (t < 1) revRaf = requestAnimationFrame(step);
+    })(t0);
+  }
+  if (revEl && !document.documentElement.classList.contains('rm')) revEl.textContent = fmt(0);
+  if (document.documentElement.classList.contains('rm')) { if (finale) finale.classList.add('live'); }
+
+  if (!document.documentElement.classList.contains('m-full')) {
+    if (finale && 'IntersectionObserver' in window && !document.documentElement.classList.contains('rm')) {
+      var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { setLive(true); fio.disconnect(); } }); }, { threshold: 0.35 });
+      fio.observe(finale);
+    } else if (finale) finale.classList.add('live');
+    return;
+  }
 
   var seg = KV.seg, ease = KV.ease, st = section.style;
   /* Aktivierungsfenster je Knoten (Index wie AGENTS) */
   var WIN = [[0, 0.12], [0.15, 0.22], [0.20, 0.28], [0.26, 0.34], [0.35, 0.42], [0.40, 0.47], [0.45, 0.52], [0.50, 0.57], [0.54, 0.61]];
 
-  KV.register(section, function (p) {
+  var NET = 0.72;   // Anteil des Netzwerks am Kapitel, danach Finale
+  KV.register(section, function (P) {
+    var p = Math.min(1, P / NET);
+    var fin = ease(seg(P, 0.74, 0.86));
+    st.setProperty('--fin', fin.toFixed(3));
+    st.setProperty('--finv', fin > 0.01 ? 'visible' : 'hidden');
+    if (fin > 0.9) setLive(true); else if (fin < 0.35) setLive(false);
     st.setProperty('--img', (0.16 + 0.84 * ease(seg(p, 0.5, 0.85))).toFixed(3));
     st.setProperty('--settle', seg(p, 0.8, 0.95).toFixed(3));
-    var ex = ease(seg(p, 0.9, 1));
+    var ex = Math.max(ease(seg(p, 0.92, 1)), fin);
     st.setProperty('--ex', ex.toFixed(3));
     st.setProperty('--nh', (1 - ex).toFixed(3));
     var pulse = seg(p, 0.58, 0.64) * (1 - seg(p, 0.86, 0.93));

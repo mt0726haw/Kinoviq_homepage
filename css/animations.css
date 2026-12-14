@@ -42,11 +42,14 @@
 .m-full .ch-problem .sweep{display:block}
 
 /* ── Agentennetzwerk ──────────────────────────────── */
-.m-full .ch-network{height:250svh}
-.m-full .net-stage{position:sticky;top:0;height:100svh;min-height:0}
+.m-full .ch-network{height:340svh}
+.m-full .net-stage{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden}
+.m-full .net-inner{height:100%;min-height:0}
+.m-full .net-finale{position:absolute;inset:0;z-index:4;display:grid;align-content:center;padding-top:var(--nav-h);opacity:var(--fin,0);visibility:var(--finv,hidden);transform:scale(calc(1.03 - .03 * var(--fin,0)))}
+.m-full .net-finale .fin-img{max-height:46svh}
 .m-full .net-head{opacity:var(--nh,1);transform:translate3d(0,calc((1 - var(--nh,1)) * 16px),0)}
 .m-full .net-svg,.m-full .glow{display:block}
-.m-full .net-fig{transform:scale(calc(1 - .04 * var(--ex,0)));opacity:calc(1 - .85 * var(--ex,0))}
+.m-full .net-fig{transform:scale(calc(1 - .04 * var(--ex,0)));opacity:calc(1 - var(--ex,0))}
 .m-full .glow.core{transform:translate(-50%,-50%) scale(calc(1 + 1.4 * var(--ex,0)))}
 
 /* ── Demonstrator ─────────────────────────────────── */

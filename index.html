@@ -24,10 +24,10 @@
 <link rel="preload" href="assets/fonts/unbounded-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="f/002.webp" as="image">
-<link rel="stylesheet" href="css/base.css?v=12">
-<link rel="stylesheet" href="css/layout.css?v=12">
-<link rel="stylesheet" href="css/animations.css?v=12">
-<link rel="stylesheet" href="css/responsive.css?v=12">
+<link rel="stylesheet" href="css/base.css?v=13">
+<link rel="stylesheet" href="css/layout.css?v=13">
+<link rel="stylesheet" href="css/animations.css?v=13">
+<link rel="stylesheet" href="css/responsive.css?v=13">
 <script>
   /* Modus vor dem ersten Rendern setzen, damit nichts springt */
   (function(){var d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,w=innerWidth;d.classList.add('js');if(!rm){d.classList.add('m-intro');if(w>=900)d.classList.add('m-full')}else d.classList.add('rm')})();
@@ -97,7 +97,7 @@
       <p class="gate-slogan"><span>KI verstehen. Prozesse transformieren.</span> Zukunft gestalten.</p>
       <p class="gate-tap"><span class="bars"><i></i><i></i><i></i><i></i></span><span id="gateText">Einmal tippen – mit Ton erleben</span></p>
     </div>
-    <audio id="introAudio" src="assets/audio/intro.mp3?v=12" preload="auto"></audio>
+    <audio id="introAudio" src="assets/audio/intro.mp3?v=13" preload="auto"></audio>
     <div class="wrap hero-copy" id="heroCopy">
       <div class="inner">
         <h1><span>Weniger Bürokratie.</span><span>Mehr Zeit fürs <em class="lime" style="font-style:normal">Handwerk</em>.</span></h1>
@@ -146,7 +146,8 @@
 
 <!-- 4 · Agentennetzwerk -->
 <section class="ch ch-network" id="agentensystem" data-ch="network" aria-labelledby="net-h">
-  <div class="wrap stage net-stage">
+  <div class="stage net-stage">
+    <div class="wrap net-inner">
     <div class="net-head">
       <h2 id="net-h">Ein digitales Team. Das für euch arbeitet.</h2>
       <div>
@@ -160,6 +161,44 @@
       <div id="netLayer"></div>
     </div>
     <ul class="net-list" id="netList"></ul>
+    </div>
+    <div class="net-finale" id="netFinale">
+      <div class="fin-img">
+        <picture>
+          <source media="(max-width: 899px)" srcset="assets/images/office-relief-mobile-480.webp 480w, assets/images/office-relief-mobile.webp 780w" sizes="100vw">
+          <img src="assets/images/office-relief.webp" srcset="assets/images/office-relief-640.webp 640w, assets/images/office-relief-1024.webp 1024w, assets/images/office-relief.webp 1672w" sizes="100vw" width="1672" height="441" loading="lazy" decoding="async" alt="Handwerker entspannt abends auf dem Sofa und gibt auf dem Tablet eine vorbereitete Rechnung frei">
+        </picture>
+        <div class="wrap fin-title"><h3>Feierabend. Und trotzdem alles im Griff.</h3></div>
+      </div>
+      <div class="wrap fin-body">
+        <p class="fin-lead">Die Agenten haben vorbereitet: Rechnungen geprüft, Umsatz aktualisiert, der Kalender für morgen steht. Ihr gebt mit einem Tipp frei, auch vom Sofa aus.</p>
+        <div class="fin-cards">
+          <article class="fin-card">
+            <header><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Umsatz Dezember</header>
+            <p class="fin-num"><span id="finRevenue">48.260</span> €</p>
+            <div class="fin-bars" aria-hidden="true"><i style="--h:.52"></i><i style="--h:.61"></i><i style="--h:.58"></i><i style="--h:.7"></i><i style="--h:.76"></i><i style="--h:.9"></i></div>
+            <p class="fin-sub">Juli bis Dezember, offene Posten: 2</p>
+          </article>
+          <article class="fin-card">
+            <header><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Kalender morgen</header>
+            <ul class="fin-cal">
+              <li><time>07:30</time><span>Wartung Therme, Berger</span></li>
+              <li><time>10:00</time><span>Badsanierung Lindner, Tag 3</span></li>
+              <li><time>14:30</time><span>Angebotstermin Wärmepumpe, Vogt</span></li>
+            </ul>
+          </article>
+          <article class="fin-card">
+            <header><svg class="ico" aria-hidden="true"><use href="#i-euro"/></svg>Rechnungen zur Freigabe</header>
+            <ul class="fin-inv">
+              <li><span>RF-0174 Wärmepumpe Vogt</span><b>3.480,00 €</b><i></i></li>
+              <li><span>RF-0175 Wartung Berger</span><b>426,02 €</b><i></i></li>
+              <li><span>RF-0176 Ventile Haas</span><b>1.215,00 €</b><i></i></li>
+            </ul>
+          </article>
+        </div>
+        <p class="note">Fiktive Beispieldaten.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -357,10 +396,10 @@
   </div>
 </footer>
 
-<script src="js/scroll-engine.js?v=12"></script>
-<script src="js/logo-animation.js?v=12"></script>
-<script src="js/agent-network.js?v=12"></script>
-<script src="js/workflow-demo.js?v=12"></script>
-<script src="js/main.js?v=12"></script>
+<script src="js/scroll-engine.js?v=13"></script>
+<script src="js/logo-animation.js?v=13"></script>
+<script src="js/agent-network.js?v=13"></script>
+<script src="js/workflow-demo.js?v=13"></script>
+<script src="js/main.js?v=13"></script>
 </body>
 </html>

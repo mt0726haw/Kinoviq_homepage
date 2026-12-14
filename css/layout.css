@@ -63,7 +63,44 @@
 
 /* ── 4 · Agentennetzwerk ────────────────────────────── */
 .ch-network{background:var(--c-dark)}
-.net-stage{min-height:100svh;display:grid;align-content:center;gap:clamp(16px,2.5vh,28px);padding-block:calc(var(--nav-h) + 16px) 24px}
+.net-inner{min-height:100svh;display:grid;align-content:center;gap:clamp(16px,2.5vh,28px);padding-block:calc(var(--nav-h) + 16px) 24px}
+/* Finale: der Unternehmer gibt abends vom Sofa aus frei */
+.net-finale{position:relative;background:var(--c-dark)}
+.fin-img{position:relative;width:100%;aspect-ratio:1672/441;max-height:50svh;overflow:hidden}
+.fin-img picture{position:absolute;inset:0}
+.fin-img img{width:100%;height:100%;object-fit:cover;object-position:75% 50%}
+.fin-img::after{content:"";position:absolute;inset:-1px 0;background:linear-gradient(180deg,rgba(8,11,13,0) 62%,var(--c-dark) 100%),linear-gradient(90deg,rgba(8,11,13,.65) 0%,rgba(8,11,13,0) 30%);pointer-events:none}
+.fin-title{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-40%)}
+.fin-title h3{font:500 clamp(24px,2.4vw,38px)/1.1 var(--f-display);max-width:13ch;letter-spacing:-.01em}
+.fin-body{padding-block:18px 40px}
+.fin-lead{color:#C9D0D6;max-width:62ch;margin-bottom:20px}
+.fin-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fin-card{background:var(--c-anthracite);border:1px solid var(--c-line-dark);border-radius:var(--r-m);padding:16px 18px;display:grid;gap:10px;align-content:start}
+.fin-card header{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#C9D0D6}
+.fin-card header .ico{width:18px;height:18px;color:var(--c-lime)}
+.fin-num{font:500 clamp(26px,2.4vw,34px)/1 var(--f-display);font-variant-numeric:tabular-nums}
+.fin-bars{display:flex;align-items:flex-end;gap:6px;height:44px}
+.fin-bars i{flex:1;height:100%;border-radius:4px 4px 0 0;background:rgba(198,255,0,.25);transform-origin:bottom;transform:scaleY(var(--h))}
+.fin-bars i:last-child{background:var(--c-lime)}
+.fin-sub{font-size:13px;color:var(--c-mute-dark)}
+.fin-cal,.fin-inv{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fin-cal li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;font-size:14px;padding:7px 0;border-top:1px solid var(--c-line-dark)}
+.fin-cal time{color:var(--c-lime);font-variant-numeric:tabular-nums}
+.fin-inv li{display:grid;grid-template-columns:minmax(0,1fr) auto 22px;gap:10px;align-items:center;font-size:14px;padding:7px 0;border-top:1px solid var(--c-line-dark)}
+.fin-inv b{font-weight:600;font-variant-numeric:tabular-nums}
+.fin-inv i{width:22px;height:22px;border-radius:50%;background:var(--c-lime);display:grid;place-items:center}
+.fin-inv i::after{content:"";width:9px;height:5px;border:2px solid var(--c-dark);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+/* bewegte Zustände, ausgelöst sobald das Finale steht (nicht gescrubbt) */
+.js .net-finale .fin-bars i{transform:scaleY(.05);transition:transform .9s var(--ease)}
+.js .net-finale.live .fin-bars i{transform:scaleY(var(--h))}
+.js .net-finale.live .fin-bars i:nth-child(2){transition-delay:.06s}.js .net-finale.live .fin-bars i:nth-child(3){transition-delay:.12s}.js .net-finale.live .fin-bars i:nth-child(4){transition-delay:.18s}.js .net-finale.live .fin-bars i:nth-child(5){transition-delay:.24s}.js .net-finale.live .fin-bars i:nth-child(6){transition-delay:.3s}
+.js .net-finale .fin-card{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.js .net-finale.live .fin-card{opacity:1;transform:none}
+.js .net-finale.live .fin-card:nth-child(2){transition-delay:.12s}.js .net-finale.live .fin-card:nth-child(3){transition-delay:.24s}
+.js .net-finale .fin-inv i{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.js .net-finale.live .fin-inv li:nth-child(1) i{transform:scale(1);transition-delay:.9s}
+.js .net-finale.live .fin-inv li:nth-child(2) i{transform:scale(1);transition-delay:1.3s}
+.js .net-finale.live .fin-inv li:nth-child(3) i{transform:scale(1);transition-delay:1.7s}
 .net-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
 .ch-network h2{font-size:clamp(28px,3.2vw,48px)}
 .net-text{color:#C9D0D6;font-size:16px}
