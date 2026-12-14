@@ -1,0 +1,67 @@
+/* KINOVIQ · animations.css — scrollgekoppelte Zustände.
+   Die Scroll-Engine (js/scroll-engine.js) schreibt pro Kapitel normierte Werte 0…1 als CSS-Variablen.
+   Alle Effekte nutzen nur transform, opacity, clip-path und stroke-dashoffset und sind vollständig umkehrbar.
+   html.m-intro  → Logo-Reveal + Hero animiert (alle Geräte mit Bewegung)
+   html.m-full   → alle Kapitel als Sticky-Bühnen (ab 900 px Breite, mit Bewegung) */
+
+@keyframes cubePulse{0%,100%{box-shadow:0 0 0 0 rgba(198,255,0,.55)}50%{box-shadow:0 0 0 7px rgba(198,255,0,0)}}
+@keyframes cueMove{0%,100%{transform:translateY(-4px);opacity:.4}50%{transform:translateY(4px);opacity:1}}
+
+/* ── Intro & Hero ─────────────────────────────────── */
+.m-intro .ch-intro{height:250svh}
+.m-intro .intro-stage{position:sticky;top:0;height:100svh;min-height:0}
+.m-intro #logoCanvas{display:block;opacity:var(--cv,1);transform:translate(calc(-50% + var(--cx,0px)),calc(-50% + var(--cy,0px))) scale(var(--cs,1));will-change:transform,opacity}
+.m-intro .cue{display:flex;opacity:var(--cue,1)}
+.m-intro .cue span{animation:cueMove 1.8s ease-in-out infinite}
+.m-intro .hero-media{opacity:var(--hi,0)}
+.m-intro .hero-media img{transform:translate3d(0,calc(var(--b,0) * -2.2%),0) scale(calc(1 + .06 * var(--b,0)));transform-origin:72% 45%;will-change:transform}
+.m-intro .hero-copy{opacity:calc(1 - var(--tx,0));transform:translate3d(0,calc(var(--tx,0) * -48px),0)}
+.m-intro .hero-copy h1 span:nth-child(1){opacity:var(--t1,0);transform:translate3d(0,calc((1 - var(--t1,0)) * 30px),0)}
+.m-intro .hero-copy h1 span:nth-child(2){opacity:var(--t2,0);transform:translate3d(0,calc((1 - var(--t2,0)) * 30px),0)}
+.m-intro .hero-desc{opacity:var(--t3,0);transform:translate3d(0,calc((1 - var(--t3,0)) * 18px),0)}
+.m-intro .hero-acts{opacity:var(--t4,0);transform:translate3d(0,calc((1 - var(--t4,0)) * 14px),0)}
+.m-intro .hero-copy:not(.live){pointer-events:none}
+.m-intro .ch-intro .sweep{display:block}
+
+/* ── Problem ──────────────────────────────────────── */
+.m-full .ch-problem{height:180svh}
+.m-full .prob-stage{position:sticky;top:0;height:100svh;min-height:0}
+.m-full .prob-img{opacity:var(--pi,1)}
+.m-full .pi-after{opacity:var(--rel,0)}
+.m-full .pi-before img{transform:scale(calc(1 + .04 * var(--p,0)));will-change:transform}
+.m-full .prob-content .inner,.m-full .prob-title{opacity:calc(1 - var(--out,0))}
+.m-full .ch-problem h2,.m-full .prob-desc{opacity:var(--hd,1);transform:translate3d(0,calc((1 - var(--hd,1)) * 20px),0)}
+.m-full .tasks li{opacity:calc(var(--t,0) * var(--dim,1));transform:translate3d(0,calc((1 - var(--t,0)) * 24px),0)}
+.m-full .tasks .tk-ico{transform:scale(calc(1 - .6 * var(--shrink,0)))}
+.m-full .prob-q{opacity:var(--q,0);transform:translate3d(0,calc((1 - var(--q,0)) * 16px),0)}
+.m-full .ch-problem .dots{display:block}
+.m-full .dots i{opacity:var(--dot,0)}
+.m-full .ch-problem .sweep{display:block}
+
+/* ── Agentennetzwerk ──────────────────────────────── */
+.m-full .ch-network{height:250svh}
+.m-full .net-stage{position:sticky;top:0;height:100svh;min-height:0}
+.m-full .net-head{opacity:var(--nh,1);transform:translate3d(0,calc((1 - var(--nh,1)) * 16px),0)}
+.m-full .net-svg,.m-full .glow{display:block}
+.m-full .net-fig{transform:scale(calc(1 - .04 * var(--ex,0)));opacity:calc(1 - .85 * var(--ex,0))}
+.m-full .glow.core{transform:translate(-50%,-50%) scale(calc(1 + 1.4 * var(--ex,0)))}
+
+/* ── Demonstrator ─────────────────────────────────── */
+.m-full .ch-demo{height:450svh}
+.m-full .demo-stage{position:sticky;top:0;height:100svh;min-height:0;padding-block:calc(var(--nav-h) + 12px) 20px}
+.m-full .app{transform:scale(calc(.97 + .03 * var(--in,1)));opacity:calc(var(--in,1) * (1 - .9 * var(--out,0)))}
+.m-full .demo-head{opacity:calc(1 - var(--out,0))}
+
+/* ── Ergebnis ─────────────────────────────────────── */
+.m-full .ch-result{height:130svh}
+.m-full .res-stage{position:sticky;top:0;height:100svh;min-height:0}
+.m-full .res-img{height:100%}
+.m-full .res-img img{transform:scale(calc(1.06 - .06 * var(--ri,1)));will-change:transform}
+.m-full .res-img::after{background:linear-gradient(180deg,rgba(245,246,247,0) 30%,rgba(245,246,247,.86) 66%,var(--c-light) 88%)}
+.m-full .ch-result h2{opacity:var(--rh,1);transform:translate3d(0,calc((1 - var(--rh,1)) * 24px),0)}
+.m-full .benefits li{opacity:var(--t,1);transform:translate3d(0,calc((1 - var(--t,1)) * 16px),0)}
+.m-full .res-white{display:block;clip-path:inset(calc((1 - var(--rw,0)) * 100%) 0 0 0)}
+
+/* sanftes Einblenden für Bereiche ohne Sticky-Bühne (natürliche Höhe) */
+.js .reveal{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.js .reveal.seen{opacity:1;transform:none}

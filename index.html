@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KINOVIQ</title>
+<meta name="claude:search" content="Unternehmenswebsite von KINOVIQ, einem Anbieter von KI-Agentensystemen für Handwerksbetriebe. Beim Scrollen erzählt die Seite eine Geschichte vom Logo über das Büroproblem und ein animiertes Agentennetzwerk bis zu einer interaktiven Software-Demo eines Heizungsauftrags. Dunkle, cineastische Gestaltung in Schwarz und Limegrün, die nach unten hell wird, mit Leistungen, Beratung und Kontaktformular.">
+<meta name="description" content="KINOVIQ entwickelt KI-Agentensysteme, die Handwerksbetrieben wiederkehrende Büroarbeit abnehmen: von der Kundenanfrage über Angebot und Termin bis zur Rechnung. Die KI bereitet vor, ihr entscheidet.">
+<meta name="theme-color" content="#080B0D">
+<link rel="preload" href="assets/fonts/unbounded-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f/002.webp" as="image">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script>
+  /* Modus vor dem ersten Rendern setzen, damit nichts springt */
+  (function(){var d=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,w=innerWidth;d.classList.add('js');if(!rm){d.classList.add('m-intro');if(w>=900)d.classList.add('m-full')}else d.classList.add('rm')})();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3M12 9.2l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4.5V16a1 1 0 0 1-1-1z"/><path d="M10 8a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 13.3v.1"/></symbol>
+  <symbol id="i-docs" viewBox="0 0 24 24"><path d="M8 3h7l4 4v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4M10 11h6M10 14h6M4.5 7v13a1 1 0 0 0 1 1H15"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14.5 9.5a3 3 0 1 0 0 4.5M8.5 11h4M8.5 12.6h4M8 17.5h8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0M5.5 10.5a2.2 2.2 0 1 1 1-4.2M18.5 10.5a2.2 2.2 0 1 0-1-4.2M2.5 17a4 4 0 0 1 3.5-3.8M21.5 17a4 4 0 0 0-3.5-3.8"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M6.5 20v-5M11 20v-8M15.5 20v-6M20 20V8M4 11l5-4 4 3 7-6M16.5 4H20v3.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M6 18l1.4-1.4M16.6 7.4L18 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-human" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c1.5 1.5 3.5 2.3 5.5 2.3s4-.8 5.5-2.3v-5M21.5 9v5.5"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L20.5 10a4.5 4.5 0 0 1-5.7 5.7L8 22.5 4.5 19l6.8-6.8A4.5 4.5 0 0 1 17 6.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.5M18 14.5a5 5 0 0 1 2.5 4.5"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></symbol>
+</svg>
+
+<div class="spine" aria-hidden="true"><i></i></div>
+
+<!-- Navigation -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="KINOVIQ, zum Seitenanfang"><img class="nav-logo" id="navLogo" src="assets/images/logo.png" alt="KINOVIQ" width="620" height="156"></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><span></span><span class="sr-only">Menü</span></button>
+    <ul id="navLinks">
+      <li><a href="#problem">Herausforderung</a></li>
+      <li><a href="#agentensystem">Agentensystem</a></li>
+      <li><a href="#demo">Live-Demo</a></li>
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#beratung">Beratung</a></li>
+    </ul>
+    <a class="btn" href="#kontakt">Erstgespräch</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 + 2 · Brand Reveal & Hero -->
+<section class="ch ch-intro" id="top" data-ch="intro" aria-label="KINOVIQ">
+  <div class="stage intro-stage">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 899px)" srcset="assets/images/hero-mobile-480.webp 480w, assets/images/hero-mobile.webp 812w" sizes="100vw">
+        <img src="assets/images/hero-1600.webp" srcset="assets/images/hero-640.webp 640w, assets/images/hero-1024.webp 1024w, assets/images/hero-1600.webp 1600w, assets/images/hero.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" decoding="async" alt="KINOVIQ-Berater in Firmenjacke, an einen Transporter vor einer Baustelle gelehnt">
+      </picture>
+    </div>
+    <div class="hero-shade"></div>
+    <canvas id="logoCanvas" width="1280" height="480" role="img" aria-label="Animiertes KINOVIQ-Logo: KI verstehen. Prozesse transformieren. Zukunft gestalten."></canvas>
+    <div class="cue" aria-hidden="true"><span></span>Scrollen</div>
+    <div class="wrap hero-copy" id="heroCopy">
+      <div class="inner">
+        <h1><span>Weniger Bürokratie.</span><span>Mehr Zeit fürs <em class="lime" style="font-style:normal">Handwerk</em>.</span></h1>
+        <p class="hero-desc">Wir unterstützen Unternehmen mit intelligenten KI-Agenten, die wiederkehrende Büroaufgaben übernehmen – von der ersten Kundenanfrage bis zur Rechnung.</p>
+        <div class="hero-acts">
+          <a class="btn" href="#kontakt">Kostenloses Erstgespräch</a>
+          <a class="btn ghost" href="#agentensystem">Agentensystem entdecken</a>
+        </div>
+      </div>
+    </div>
+    <svg class="sweep" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d=""/></svg>
+  </div>
+</section>
+
+<!-- 3 · Das Problem -->
+<section class="ch ch-problem" id="problem" data-ch="problem" aria-labelledby="prob-h">
+  <div class="stage prob-stage">
+    <div class="prob-img">
+      <picture class="pi-before">
+        <source media="(max-width: 899px)" srcset="assets/images/office-work-mobile-480.webp 480w, assets/images/office-work-mobile.webp 780w" sizes="100vw">
+        <img src="assets/images/office-work.webp" srcset="assets/images/office-work-640.webp 640w, assets/images/office-work-1024.webp 1024w, assets/images/office-work.webp 1672w" sizes="100vw" width="1672" height="494" loading="lazy" decoding="async" alt="Handwerker sitzt abends erschöpft am Laptop zwischen Aktenordnern, Papierstapeln und einer Liste mit Angeboten, Rechnungen, Kundenanfragen und Terminen">
+      </picture>
+      <picture class="pi-after">
+        <source media="(max-width: 899px)" srcset="assets/images/office-relief-mobile-480.webp 480w, assets/images/office-relief-mobile.webp 780w" sizes="100vw">
+        <img src="assets/images/office-relief.webp" srcset="assets/images/office-relief-640.webp 640w, assets/images/office-relief-1024.webp 1024w, assets/images/office-relief.webp 1672w" sizes="100vw" width="1672" height="441" loading="lazy" decoding="async" alt="Derselbe Handwerker entspannt auf dem Sofa, gibt auf dem Tablet eine vorbereitete Rechnung mit einem Tipp frei">
+      </picture>
+      <div class="prob-title wrap"><h2 id="prob-h">Ihr habt einen Handwerksbetrieb. Kein Schreibbüro.</h2></div>
+    </div>
+    <div class="wrap prob-content">
+      <div class="inner">
+        <p class="prob-desc">Während andere längst Feierabend haben, warten auf viele Unternehmer noch Angebote, Rechnungen, Kundenanfragen und Terminplanung.</p>
+        <ol class="tasks" id="tasks">
+          <li><span class="tk-ico"><svg class="ico"><use href="#i-question"/></svg></span><div><h3>Kundenanfragen beantworten</h3><p>Mails, Anrufe und WhatsApp vom Tag nacharbeiten.</p></div><time>18:10</time></li>
+          <li><span class="tk-ico"><svg class="ico"><use href="#i-docs"/></svg></span><div><h3>Angebote kalkulieren</h3><p>Material, Stunden und Preise zusammensuchen.</p></div><time>19:05</time></li>
+          <li><span class="tk-ico"><svg class="ico"><use href="#i-cal"/></svg></span><div><h3>Termine koordinieren</h3><p>Baustellen, Team und Kunden unter einen Hut bringen.</p></div><time>20:15</time></li>
+          <li><span class="tk-ico"><svg class="ico"><use href="#i-euro"/></svg></span><div><h3>Rechnungen schreiben</h3><p>Aufmaß, Stunden und Material abrechnen.</p></div><time>21:20</time></li>
+          <li><span class="tk-ico"><svg class="ico"><use href="#i-chart"/></svg></span><div><h3>Zahlungseingänge kontrollieren</h3><p>Offene Posten prüfen und nachfassen.</p></div><time>22:30</time></li>
+        </ol>
+        <p class="prob-q">Was wäre, wenn ein <span>digitales Team</span> diese Aufgaben für euch übernimmt?</p>
+      </div>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="sweep" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d=""/></svg>
+  </div>
+</section>
+
+<!-- 4 · Agentennetzwerk -->
+<section class="ch ch-network" id="agentensystem" data-ch="network" aria-labelledby="net-h">
+  <div class="wrap stage net-stage">
+    <div class="net-head">
+      <h2 id="net-h">Ein digitales Team. Das für euch arbeitet.</h2>
+      <div>
+        <p class="net-text">Im Zentrum steht der KI-Orchestrator. Er verteilt die Arbeit an spezialisierte Agenten, die koordiniert zusammenarbeiten. Wichtige Entscheidungen gebt weiterhin ihr frei.</p>
+        <p class="net-detail" id="netDetail" aria-live="polite"><b>KI-Orchestrator</b><span>Tippt auf einen Agenten, um seine Aufgabe zu sehen.</span></p>
+      </div>
+    </div>
+    <div class="net-fig" id="netFig">
+      <img src="assets/images/agent-network-1600.webp" srcset="assets/images/agent-network-640.webp 640w, assets/images/agent-network-1024.webp 1024w, assets/images/agent-network-1600.webp 1600w, assets/images/agent-network.webp 1672w" sizes="(max-width: 899px) 100vw, 1180px" width="1672" height="941" loading="lazy" decoding="async" alt="KI-Orchestrator als leuchtender Glaskubus, verbunden mit acht Agenten-Kacheln für Anfragen, Angebote, Termine, Kommunikation, Analyse, Dokumente, Rechnungen und Prozesse">
+      <svg class="net-svg" id="netSvg" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div id="netLayer"></div>
+    </div>
+    <ul class="net-list" id="netList"></ul>
+  </div>
+</section>
+
+<!-- 5 · Live-Demonstrator -->
+<section class="ch ch-demo" id="demo" data-ch="demo" aria-labelledby="demo-h">
+  <div class="wrap stage demo-stage">
+    <div class="demo-head">
+      <div>
+        <h2 id="demo-h">Eine Anfrage. Ein intelligenter Workflow.</h2>
+      </div>
+      <p class="demo-claim"><svg class="ico"><use href="#i-human"/></svg>Die KI bereitet vor. Ihr entscheidet.</p>
+    </div>
+    <div class="app" id="app">
+      <div class="app-top">
+        <span class="app-cube busy" id="appCube"><svg class="ico"><use href="#i-chip"/></svg></span>
+        <div class="app-title"><b>Auftrag A-0147, Heizung Berger</b><span>Heizungs- und Sanitärbetrieb, fiktive Beispieldaten</span></div>
+        <div class="app-step">
+          <button class="nav-step" id="stepPrev" aria-label="Vorheriger Schritt"><svg class="ico"><use href="#i-left"/></svg></button>
+          <output id="stepOut" aria-live="polite">Schritt 1 von 11</output>
+          <button class="nav-step" id="stepNext" aria-label="Nächster Schritt"><svg class="ico"><use href="#i-right"/></svg></button>
+          <div class="step-dots" id="stepDots"></div>
+        </div>
+      </div>
+      <aside class="app-side" aria-label="Status der KI-Agenten">
+        <h4>Agenten</h4>
+        <ul class="ag-list" id="agList"></ul>
+      </aside>
+      <div class="app-main">
+        <div class="view-head" id="viewHead"></div>
+        <div class="views" id="views"></div>
+      </div>
+      <aside class="app-aside">
+        <div>
+          <h4>Auftragsübersicht</h4>
+          <dl class="order" id="order"></dl>
+        </div>
+        <div>
+          <h4>Aktivitätsprotokoll</h4>
+          <ol class="log" id="log"></ol>
+        </div>
+      </aside>
+    </div>
+    <div class="demo-foot">
+      <p class="note">Demonstration mit fiktiven Beispieldaten. Es werden keine Angebote, Rechnungen oder Nachrichten versendet.</p>
+      <p class="note">Scrollen oder mit den Pfeilen durch die 11 Schritte gehen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Ergebnis -->
+<section class="ch ch-result on-light" id="ergebnis" data-ch="result" aria-labelledby="res-h">
+  <div class="stage res-stage">
+    <div class="res-img">
+      <picture>
+        <source media="(max-width: 899px)" srcset="assets/images/handcraft-digital-mobile-480.webp 480w, assets/images/handcraft-digital-mobile.webp 1070w" sizes="100vw">
+        <img src="assets/images/handcraft-digital-1600.webp" srcset="assets/images/handcraft-digital-640.webp 640w, assets/images/handcraft-digital-1024.webp 1024w, assets/images/handcraft-digital-1600.webp 1600w, assets/images/handcraft-digital.webp 1672w" sizes="100vw" width="1672" height="941" loading="lazy" decoding="async" alt="Handwerker und KINOVIQ-Berater schauen lächelnd gemeinsam auf ein Tablet, neben einer Wärmepumpe und einem Servicefahrzeug">
+      </picture>
+    </div>
+    <div class="res-dark" aria-hidden="true"></div>
+    <div class="wrap res-content">
+      <h2 id="res-h">Weniger Verwaltung. Mehr Zeit fürs Wesentliche.</h2>
+      <ul class="benefits" id="benefits">
+        <li><svg class="ico"><use href="#i-check"/></svg>Weniger wiederkehrende Büroaufgaben</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Schnellere Angebotserstellung</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Strukturierte Auftragsprozesse</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Verbesserte Kundenkommunikation</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Mehr Zeit für Mitarbeiter und Kunden</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Mehr Zeit für das eigentliche Kerngeschäft</li>
+      </ul>
+    </div>
+    <div class="res-white" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 7 · Leistungen -->
+<section class="ch ch-services on-light" id="leistungen" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="svc-h">Intelligente Lösungen für echte Unternehmens&shy;prozesse.</h2>
+      <p>Von der ersten Analyse bis zum laufenden System: Wir entwickeln, was euer Betrieb wirklich braucht, und binden es an eure bestehenden Abläufe an.</p>
+    </div>
+    <ul class="svc reveal" id="svcList"></ul>
+  </div>
+</section>
+
+<!-- 8 · Persönliche Beratung -->
+<section class="ch ch-consult on-light" id="beratung" aria-labelledby="con-h">
+  <div class="wrap consult">
+    <figure class="reveal">
+      <!-- Austausch: Datei assets/images/consultant.webp (und -640/-1024) durch ein echtes Foto ersetzen, Bildunterschrift entfernen. -->
+      <img id="consultImg" src="assets/images/consultant-1024.webp" srcset="assets/images/consultant-640.webp 640w, assets/images/consultant-1024.webp 1024w, assets/images/consultant.webp 1122w" sizes="(max-width: 899px) 90vw, 40vw" width="1122" height="1402" loading="lazy" decoding="async" alt="KINOVIQ-Berater mit verschränkten Armen in einem modernen Büro">
+      <figcaption class="note" id="consultCaption">Illustrationsmotiv, KI-generiert. Wird durch ein authentisches Foto ersetzt.</figcaption>
+    </figure>
+    <div class="reveal">
+      <h2 id="con-h">Technologie verstehen. Unternehmen weiterbringen.</h2>
+      <p class="lead">KINOVIQ verbindet technisches Verständnis mit individuellen KI-Lösungen für konkrete betriebliche Herausforderungen.</p>
+      <p class="sub">Ihr kauft bei uns keine Standardsoftware. Wir analysieren eure Abläufe, entwickeln die passende Lösung und integrieren sie gemeinsam mit euch in den Betrieb.</p>
+      <ul class="traits">
+        <li><svg class="ico"><use href="#i-wrench"/></svg>Ingenieurmentalität</li>
+        <li><svg class="ico"><use href="#i-chip"/></svg>Technisches Know-how</li>
+        <li><svg class="ico"><use href="#i-target"/></svg>Individuelle Beratung</li>
+        <li><svg class="ico"><use href="#i-gear"/></svg>Praxisorientierte Automatisierung</li>
+        <li><svg class="ico"><use href="#i-leaf"/></svg>Nachhaltige Digitalisierung</li>
+        <li><svg class="ico"><use href="#i-team"/></svg>Persönliche Zusammenarbeit</li>
+      </ul>
+      <a class="btn" href="#kontakt">Persönliches Gespräch vereinbaren</a>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Kontakt -->
+<section class="ch ch-contact on-light" id="kontakt" aria-labelledby="k-h">
+  <div class="wrap contact">
+    <div class="reveal">
+      <h2 id="k-h">Bereit für weniger Büroarbeit?</h2>
+      <p class="lead">Gemeinsam identifizieren wir die Prozesse, bei denen intelligente Automatisierung euer Unternehmen am meisten unterstützen kann.</p>
+      <p class="note">Das Erstgespräch ist kostenlos und unverbindlich.</p>
+    </div>
+    <form class="kf reveal" id="kf" novalidate>
+      <div class="two">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Unternehmen<input name="company" autocomplete="organization" required></label>
+      </div>
+      <div class="two">
+        <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>
+        <label>Telefonnummer <small>(optional)</small><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <div class="two">
+        <label>Branche
+          <select name="industry" required>
+            <option value="">Bitte wählen</option>
+            <option>Heizung, Sanitär, Klima</option>
+            <option>Elektro</option>
+            <option>Bau und Ausbau</option>
+            <option>Maler, Fliesen, Boden</option>
+            <option>Tischlerei, Schreinerei</option>
+            <option>Anderes Handwerk</option>
+            <option>Mittelstand, andere Branche</option>
+          </select>
+        </label>
+        <label>Interessensbereich
+          <select name="interest" required>
+            <option value="">Bitte wählen</option>
+            <option>KI-Agentensystem komplett</option>
+            <option>Angebote und Rechnungen</option>
+            <option>Kundenkommunikation</option>
+            <option>Termin- und Einsatzplanung</option>
+            <option>Dokumentenverarbeitung</option>
+            <option>Beratung und Schulung</option>
+            <option>Noch offen</option>
+          </select>
+        </label>
+      </div>
+      <label>Beschreibung der Herausforderung<textarea name="message" placeholder="Was kostet euch im Büro aktuell am meisten Zeit?" required></textarea></label>
+      <label class="check"><input type="checkbox" name="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. Details in der <a href="#rechtliches">Datenschutzerklärung</a>.</span></label>
+      <div><button class="btn" type="submit" id="kfBtn">Kostenloses Erstgespräch vereinbaren</button></div>
+      <p class="kf-status" id="kfStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" id="rechtliches">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <img class="footer-logo" src="assets/images/logo.png" alt="KINOVIQ" width="620" height="156" loading="lazy">
+        <p class="note">KI verstehen. Prozesse transformieren. Zukunft gestalten.</p>
+      </div>
+      <div>
+        <h4>Seite</h4>
+        <ul>
+          <li><a href="#agentensystem">Agentensystem</a></li>
+          <li><a href="#demo">Live-Demo</a></li>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#beratung">Beratung</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="#kontakt">Erstgespräch anfragen</a></li>
+          <li><span class="ph">Platzhalter</span>E-Mail-Adresse folgt</li>
+          <li><span class="ph">Platzhalter</span>Telefonnummer folgt</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <details id="impressum"><summary>Impressum</summary><p><span class="ph">Platzhalter</span>Angaben gemäß § 5 DDG: Name, Anschrift, Kontakt, Rechtsform und Registerangaben werden vor Veröffentlichung ergänzt.</p></details>
+        <details id="datenschutz"><summary>Datenschutz</summary><p><span class="ph">Platzhalter</span>Die Datenschutzerklärung wird vor Veröffentlichung ergänzt.</p></details>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 KINOVIQ</span><span>Bildmotive: KI-generierte Illustrationen</span></div>
+  </div>
+</footer>
+
+<script src="js/scroll-engine.js"></script>
+<script src="js/logo-animation.js"></script>
+<script src="js/agent-network.js"></script>
+<script src="js/workflow-demo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
