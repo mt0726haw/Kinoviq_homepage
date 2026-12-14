@@ -17,7 +17,7 @@
   var BOX = { cx: 0.507, cy: 0.495, w: 0.596 };   // Lage des Logos im Frame (normiert)
   var ctx = canvas.getContext('2d');
   var frames = new Array(N), shown = -1, want = AUTO_END;
-  var auto = { on: false, start: 0, dur: 1900 };
+  var auto = { on: false, start: 0, dur: (56 / 12) * 1000 };   // Videotakt, damit der Ton passt
 
   function ready(i) { var im = frames[i]; return im && im.complete && im.naturalWidth > 0; }
   function draw(i) {
@@ -101,44 +101,32 @@
     st.setProperty('--t3', t3.toFixed(3)); st.setProperty('--t4', t4.toFixed(3));
     st.setProperty('--tx', tx.toFixed(3));
     st.setProperty('--sw', (0.22 - 1.24 * seg(b, 0.72, 1)).toFixed(4));
-    var snd = 1 - seg(a, 0.6, 0.75);
-    st.setProperty('--snd', snd.toFixed(3));
-    st.setProperty('--sndv', snd > 0.02 ? 'visible' : 'hidden');
     heroCopy.classList.toggle('live', t4 > 0.6 && tx < 0.5);
   });
 
   /* ── Intro-Ton ──────────────────────────────────────────────
-     Browser erlauben Ton erst nach einer Nutzeraktion. Ein Tipp auf den Button
-     spielt den Logo-Aufbau erneut ab, diesmal in Originalgeschwindigkeit (12 fps)
-     und synchron zur Tonspur des Logo-Videos. Erneuter Tipp stoppt den Ton. */
+     Browser starten Ton erst nach einer echten Nutzeraktion (Tippen, Klicken, Taste).
+     Reines Scrollen zählt nicht. Darum startet der Ton automatisch bei der ersten
+     Berührung bzw. dem ersten Klick, solange das Intro noch sichtbar ist, und zwar
+     an der Stelle, an der die Logo-Animation gerade steht (12 fps = Videotakt). */
   var audio = document.getElementById('introAudio');
-  var btn = document.getElementById('soundBtn');
-  function setBtn(on) {
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.querySelector('use').setAttribute('href', on ? '#i-mute' : '#i-sound');
-    btn.querySelector('span').textContent = on ? 'Ton aus' : 'Intro mit Ton';
+  var started = false, lastA = 0;
+  function startSound() {
+    if (started || !audio) return;
+    started = true;
+    off();
+    if (lastA > 0.65) return;                       // Intro schon vorbei: kein Ton mehr
+    audio.preload = 'auto';
+    audio.volume = 0.9;
+    try { audio.currentTime = Math.min(9, Math.max(0, (shown < 0 ? 0 : shown) / 12)); } catch (e) {}
+    var pr = audio.play();
+    if (pr && pr.catch) pr.catch(function () { started = false; on(); });
   }
-  if (audio && btn) {
-    audio.volume = 0.85;
-    audio.addEventListener('ended', function () { setBtn(false); });
-    btn.addEventListener('click', function () {
-      if (!audio.paused) { audio.pause(); setBtn(false); return; }
-      if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: 'auto' });
-      loadRest();
-      audio.currentTime = 0;
-      var playing = audio.play();
-      setBtn(true);
-      if (playing && playing.catch) playing.catch(function () { setBtn(false); });
-      auto.on = true; auto.dur = (AUTO_END / 12) * 1000; auto.start = performance.now(); want = 0; shown = -1;
-      (function tick(now) {
-        if (!auto.on) return;
-        var t = Math.min(1, (now - auto.start) / auto.dur);
-        want = Math.round(t * AUTO_END);
-        draw(want);
-        if (t < 1) requestAnimationFrame(tick); else auto.on = false;
-      })(auto.start);
-    });
-  }
+  var EV = ['pointerdown', 'touchend', 'keydown', 'click'];
+  function on() { EV.forEach(function (e) { window.addEventListener(e, startSound, { passive: true, capture: true }); }); }
+  function off() { EV.forEach(function (e) { window.removeEventListener(e, startSound, { capture: true }); }); }
+  if (audio) on();
+  KV.onScroll(function () { var P = KV.progressOf(section); if (P >= 0) lastA = Math.min(1, P / LOGO_SHARE); });
 
   KV.intro = { measure: function () { geo = null; } };
 })();
