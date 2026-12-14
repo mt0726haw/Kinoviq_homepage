@@ -101,8 +101,9 @@
   KV.register(section, function (p) {
     st.setProperty('--img', (0.16 + 0.84 * ease(seg(p, 0.5, 0.85))).toFixed(3));
     st.setProperty('--settle', seg(p, 0.8, 0.95).toFixed(3));
-    st.setProperty('--ex', seg(p, 0.95, 1).toFixed(3));
-    st.setProperty('--nh', (1 - seg(p, 0.95, 1)).toFixed(3));
+    var ex = ease(seg(p, 0.9, 1));
+    st.setProperty('--ex', ex.toFixed(3));
+    st.setProperty('--nh', (1 - ex).toFixed(3));
     var pulse = seg(p, 0.58, 0.64) * (1 - seg(p, 0.86, 0.93));
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];

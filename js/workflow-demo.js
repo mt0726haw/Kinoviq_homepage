@@ -130,9 +130,9 @@
   render(0);
   if (!full) return;
 
-  var seg = KV.seg, st = section.style;
+  var seg = KV.seg, ease = KV.ease, st = section.style;
   KV.register(section, function (p) {
     render(Math.min(N - 1, Math.floor(seg(p, A, B) * N)));
-    st.setProperty('--out', seg(p, 0.975, 1).toFixed(3));
+    st.setProperty('--out', ease(seg(p, 0.93, 1)).toFixed(3));
   });
 })();

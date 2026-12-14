@@ -98,10 +98,10 @@ window.KINOVIQ_CONFIG = window.KINOVIQ_CONFIG || {
       var q = ease(seg(p, 0.6, 0.7));
       pst.setProperty('--q', q.toFixed(3));
       list.style.setProperty('--dim', (1 - 0.5 * q).toFixed(3));
-      list.style.setProperty('--shrink', seg(p, 0.76, 0.84).toFixed(3));
+      list.style.setProperty('--shrink', ease(seg(p, 0.76, 0.86)).toFixed(3));
       var out = ease(seg(p, 0.8, 0.9)).toFixed(3);
       inner.style.setProperty('--out', out); ptitle.style.setProperty('--out', out);
-      var d = ease(seg(p, 0.8, 0.97)), tg = target(), vis = seg(p, 0.76, 0.8) * (1 - seg(p, 0.97, 1));
+      var d = ease(seg(p, 0.8, 0.97)), tg = target(), vis = ease(seg(p, 0.75, 0.8)) * (1 - ease(seg(p, 0.95, 1)));
       dots.forEach(function (dot, i) {
         var a = (i / dots.length) * Math.PI * 2, r = 34 * (1 - d) + 18 * d;
         var tx = tg.x + Math.cos(a) * r, ty = tg.y + Math.sin(a) * r;
@@ -110,7 +110,7 @@ window.KINOVIQ_CONFIG = window.KINOVIQ_CONFIG || {
         dot.style.setProperty('--dot', vis.toFixed(3));
       });
       pst.setProperty('--sw', (0.22 - 1.24 * seg(p, 0.66, 0.92)).toFixed(4));
-      pst.setProperty('--pi', (1 - 0.85 * seg(p, 0.84, 1)).toFixed(3));
+      pst.setProperty('--pi', (1 - 0.85 * ease(seg(p, 0.8, 1))).toFixed(3));
     });
   }
 

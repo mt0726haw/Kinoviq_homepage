@@ -31,19 +31,33 @@
     c.range = Math.max(1, c.h - stageH);
   }
 
-  function frame() {
+  /* Sanfte Nachführung: der dargestellte Fortschritt folgt dem Scroll-Fortschritt gedämpft
+     (zeitbasiert, daher gleich schnell bei 60 und 120 Hz). Der Scroll selbst wird nicht verändert,
+     und jeder Zustand bleibt eine Funktion der Scrollposition: Stillstand = exakt der Zielzustand. */
+  var touch = matchMedia('(hover: none)').matches;
+  var RATE = touch ? 0.24 : 0.14;                  // Anteil pro 16,7 ms
+  var lastT = 0;
+  function frame(now) {
     ticking = false;
-    var y = window.scrollY;
+    var dt = lastT ? Math.min(64, now - lastT) : 16.7;
+    lastT = now;
+    var k = 1 - Math.pow(1 - RATE, dt / 16.7);
+    var y = window.scrollY, moving = false;
     for (var i = 0; i < chapters.length; i++) {
       var c = chapters[i];
-      if (!c.visible && !c.force) continue;
-      var p = clamp((y - c.top) / c.range);
-      if (p !== c.last || c.force) {
-        c.last = p; c.force = false;
-        c.fn(p, c);
+      if (!c.visible && !c.force) { c.cur = -1; continue; }
+      var target = clamp((y - c.top) / c.range);
+      var p;
+      if (c.force || c.cur < 0) p = target;                  // erstes Bild / Sprung aus dem Off: direkt
+      else {
+        p = c.cur + (target - c.cur) * k;
+        if (Math.abs(target - p) < 0.0004) p = target; else moving = true;
       }
+      c.cur = p;
+      if (p !== c.last || c.force) { c.last = p; c.force = false; c.fn(p, c); }
     }
     for (var j = 0; j < listeners.length; j++) listeners[j](y);
+    if (moving) request(); else lastT = 0;
   }
 
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
@@ -51,7 +65,7 @@
   /* Kapitel anmelden: el = <section>, fn(p, kapitel) */
   KV.register = function (el, fn) {
     if (!el) return null;
-    var c = { el: el, fn: fn, stage: el.querySelector('.stage'), visible: true, last: -1, force: true };
+    var c = { el: el, fn: fn, stage: el.querySelector('.stage'), visible: true, last: -1, cur: -1, force: true };
     measure(c);
     chapters.push(c);
     if (io) io.observe(el);

@@ -50,6 +50,7 @@ f/002.webp … f/127.webp   126 Frames der Logoanimation
 - Jedes Kapitel meldet sich mit `KV.register(section, fn)` an und erhält `p = (scrollY − Anfang) / (Höhe − Bühnenhöhe)`.
 - Aus `p` werden Teilfortschritte berechnet und als CSS-Variablen gesetzt. CSS verwendet daraus nur `transform`, `opacity`, `clip-path` und `stroke-dashoffset`. Alles ist eine reine Funktion der Scrollposition und deshalb vorwärts wie rückwärts identisch.
 - Kapitel außerhalb des Sichtbereichs werden per IntersectionObserver übersprungen.
+- Sanfte Nachführung: Der dargestellte Fortschritt folgt dem Scroll gedämpft (zeitbasiert, Desktop 14 %, Touch 24 % je Frame). Übergänge wirken dadurch weich, ohne den Scroll selbst zu verändern. Im Stillstand gilt exakt der Zielzustand.
 - Modi (werden im `<head>` vor dem ersten Rendern gesetzt):
   - `m-intro`: Logo-Reveal und Hero animiert (alle Geräte mit erlaubter Bewegung)
   - `m-full`: zusätzlich Sticky-Bühnen für Problem, Netzwerk, Demo und Ergebnis (ab 900 px Breite)

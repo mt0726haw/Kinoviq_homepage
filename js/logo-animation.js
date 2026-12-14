@@ -101,7 +101,7 @@
 
     st.setProperty('--b', b.toFixed(4));
     var t1 = ease(seg(b, 0.02, 0.2)), t2 = ease(seg(b, 0.1, 0.28)), t3 = ease(seg(b, 0.2, 0.36)), t4 = ease(seg(b, 0.28, 0.44));
-    var tx = seg(b, 0.9, 1);
+    var tx = ease(seg(b, 0.84, 1));
     st.setProperty('--t1', t1.toFixed(3)); st.setProperty('--t2', t2.toFixed(3));
     st.setProperty('--t3', t3.toFixed(3)); st.setProperty('--t4', t4.toFixed(3));
     st.setProperty('--tx', tx.toFixed(3));
