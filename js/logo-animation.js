@@ -117,7 +117,7 @@
     off();
     if (lastA > 0.65) return;                       // Intro schon vorbei: kein Ton mehr
     audio.preload = 'auto';
-    audio.volume = 0.9;
+    audio.volume = 0.6;
     try { audio.currentTime = Math.min(9, Math.max(0, (shown < 0 ? 0 : shown) / 12)); } catch (e) {}
     var pr = audio.play();
     if (pr && pr.catch) pr.catch(function () { started = false; on(); });
@@ -125,7 +125,17 @@
   var EV = ['pointerdown', 'touchend', 'keydown', 'click'];
   function on() { EV.forEach(function (e) { window.addEventListener(e, startSound, { passive: true, capture: true }); }); }
   function off() { EV.forEach(function (e) { window.removeEventListener(e, startSound, { capture: true }); }); }
-  if (audio) on();
+  if (audio) {
+    on();
+    /* Sofort beim Aufruf versuchen. Desktop-Browser erlauben das teils (z. B. bei wiederholten Besuchen),
+       Safari auf dem iPhone blockiert es. Dann greift die erste Berührung. */
+    if (window.scrollY < 8) {
+      audio.preload = 'auto';
+      audio.volume = 0.6;
+      var first = audio.play();
+      if (first && first.then) first.then(function () { started = true; off(); }).catch(function () {});
+    }
+  }
   KV.onScroll(function () { var P = KV.progressOf(section); if (P >= 0) lastA = Math.min(1, P / LOGO_SHARE); });
 
   KV.intro = { measure: function () { geo = null; } };
