@@ -1,5 +1,7 @@
 # KINOVIQ – Cinematic Scrolling Website 2.0
 
+**Live:** [mt0726haw.github.io/Kinoviq_homepage](https://mt0726haw.github.io/Kinoviq_homepage/)
+
 Statische Website ohne Build-Schritt und ohne externe Abhängigkeiten. Die Schriften liegen lokal, es gibt kein Framework und kein GSAP.
 
 ## Starten
@@ -15,6 +17,9 @@ python3 -m http.server 8080
 Alternativ: `npx serve .`
 
 ## Deployment
+
+Aktuell über GitHub Pages: Settings → Pages → Source „Deploy from a branch“, Branch `main`, Ordner `/ (root)`. Jeder Push auf `main` aktualisiert die Seite nach ca. 1 Minute.
+
 
 Den kompletten Ordner auf einen beliebigen statischen Webspace hochladen (Apache, nginx, Netlify, Vercel, GitHub/GitLab Pages, IONOS, Strato …). Alle Pfade sind relativ.
 Empfohlen: lange Cache-Dauer für `f/`, `assets/` und `css/`/`js/` (bei Änderungen Dateinamen versionieren).
