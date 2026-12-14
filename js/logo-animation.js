@@ -101,8 +101,44 @@
     st.setProperty('--t3', t3.toFixed(3)); st.setProperty('--t4', t4.toFixed(3));
     st.setProperty('--tx', tx.toFixed(3));
     st.setProperty('--sw', (0.22 - 1.24 * seg(b, 0.72, 1)).toFixed(4));
+    var snd = 1 - seg(a, 0.6, 0.75);
+    st.setProperty('--snd', snd.toFixed(3));
+    st.setProperty('--sndv', snd > 0.02 ? 'visible' : 'hidden');
     heroCopy.classList.toggle('live', t4 > 0.6 && tx < 0.5);
   });
+
+  /* ── Intro-Ton ──────────────────────────────────────────────
+     Browser erlauben Ton erst nach einer Nutzeraktion. Ein Tipp auf den Button
+     spielt den Logo-Aufbau erneut ab, diesmal in Originalgeschwindigkeit (12 fps)
+     und synchron zur Tonspur des Logo-Videos. Erneuter Tipp stoppt den Ton. */
+  var audio = document.getElementById('introAudio');
+  var btn = document.getElementById('soundBtn');
+  function setBtn(on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.querySelector('use').setAttribute('href', on ? '#i-mute' : '#i-sound');
+    btn.querySelector('span').textContent = on ? 'Ton aus' : 'Intro mit Ton';
+  }
+  if (audio && btn) {
+    audio.volume = 0.85;
+    audio.addEventListener('ended', function () { setBtn(false); });
+    btn.addEventListener('click', function () {
+      if (!audio.paused) { audio.pause(); setBtn(false); return; }
+      if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: 'auto' });
+      loadRest();
+      audio.currentTime = 0;
+      var playing = audio.play();
+      setBtn(true);
+      if (playing && playing.catch) playing.catch(function () { setBtn(false); });
+      auto.on = true; auto.dur = (AUTO_END / 12) * 1000; auto.start = performance.now(); want = 0; shown = -1;
+      (function tick(now) {
+        if (!auto.on) return;
+        var t = Math.min(1, (now - auto.start) / auto.dur);
+        want = Math.round(t * AUTO_END);
+        draw(want);
+        if (t < 1) requestAnimationFrame(tick); else auto.on = false;
+      })(auto.start);
+    });
+  }
 
   KV.intro = { measure: function () { geo = null; } };
 })();

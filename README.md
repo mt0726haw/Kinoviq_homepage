@@ -40,6 +40,7 @@ js/main.js                Konfiguration, Navigation, Kapitel 3 und 6, Leistungen
 assets/images/            optimierte WebP-Bilder + responsive Varianten (-640/-1024/-1600, -mobile)
                           office-work / office-relief: Vorher/Nachher im Kapitel „Problem“ (Überblendung bei der Frage)
 assets/fonts/             Unbounded 500, Onest (variabel), lokal
+assets/audio/intro.mp3    Intro-Sound (Tonspur des Logo-Videos, normalisiert, ausgeblendet)
 f/002.webp … f/127.webp   126 Frames der Logoanimation
 ```
 
@@ -56,6 +57,10 @@ f/002.webp … f/127.webp   126 Frames der Logoanimation
 - Auf Smartphones laufen nur Intro und Hero als Sequenz. Alle anderen Kapitel scrollen normal und blenden sanft ein. Die Demo wird dort mit Buttons bedient.
 
 Scroll-Längen (Desktop): Intro + Hero 250svh, Problem 180svh, Netzwerk 250svh, Demo 450svh, Ergebnis 130svh, Rest natürliche Höhe.
+
+## Intro-Sound
+
+Browser spielen Ton nur nach einer Nutzeraktion ab, deshalb kann er nicht automatisch starten. Im Intro gibt es den Button „Intro mit Ton“. Er spielt den Logo-Aufbau erneut ab, in Originalgeschwindigkeit (12 fps) und synchron zum Ton. Ein zweiter Tipp stoppt den Ton. Sobald das Logo in die Navigation wandert, blendet der Button aus. Bei reduzierter Bewegung erscheint er nicht.
 
 ## Konfiguration und offene Integrationspunkte
 

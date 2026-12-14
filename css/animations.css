@@ -12,6 +12,7 @@
 .m-intro .intro-stage{position:sticky;top:0;height:100svh;min-height:0}
 .m-intro #logoCanvas{display:block;opacity:var(--cv,1);transform:translate(calc(-50% + var(--cx,0px)),calc(-50% + var(--cy,0px))) scale(var(--cs,1));will-change:transform,opacity}
 .m-intro .cue{display:flex;opacity:var(--cue,1)}
+.m-intro .sound{display:inline-flex;opacity:var(--snd,1);visibility:var(--sndv,visible)}
 .m-intro .cue span{animation:cueMove 1.8s ease-in-out infinite}
 .m-intro .hero-media{opacity:var(--hi,0)}
 .m-intro .hero-media img{transform:translate3d(0,calc(var(--b,0) * -2.2%),0) scale(calc(1 + .06 * var(--b,0)));transform-origin:72% 45%;will-change:transform}
